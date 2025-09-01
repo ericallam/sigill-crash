@@ -1,0 +1,47 @@
+{
+  "name": "sigill-crash",
+  "version": "1.0.0",
+  "description": "Trigger a real illegal CPU instruction (SIGILL) from Node.js via a tiny native addon.",
+  "keywords": [
+    "sigill",
+    "illegal-instruction",
+    "crash",
+    "node-api",
+    "napi",
+    "node-gyp"
+  ],
+  "license": "MIT",
+  "author": "Eric Allam <eric@trigger.dev>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ericallam/sigill-crash.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ericallam/sigill-crash/issues"
+  },
+  "homepage": "https://github.com/ericallam/sigill-crash#readme",
+  "main": "index.js",
+  "types": "types/index.d.ts",
+  "gypfile": true,
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "prepublishOnly": "npm run build",
+    "build": "node -e \"require('node-gyp-build')\" || (npx node-gyp configure build)",
+    "rebuild": "npx node-gyp rebuild",
+    "test": "node -e \"require('.') .illegal()\" || true"
+  },
+  "dependencies": {
+    "node-addon-api": "^8.5.0",
+    "node-gyp-build": "^4.8.0"
+  },
+  "devDependencies": {
+    "node-gyp": "^10.0.1",
+    "typescript": "^5.0.0"
+  }
+}

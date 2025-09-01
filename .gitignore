@@ -1,0 +1,34 @@
+# Node core
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+build/
+build/Release/
+build/Debug/
+*.node
+
+# Prebuild artifacts (if you add prebuildify later, you’ll commit prebuilds)
+prebuilds/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# IDEs / editors
+.vscode/
+.idea/
+*.swp
+
+# Coverage / testing
+coverage/
+*.gcda
+*.gcno
+*.gcov
+
+# TypeScript (if you compile later)
+dist/
+*.tsbuildinfo
